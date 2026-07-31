@@ -299,7 +299,11 @@ Ement.el doesn't support encrypted rooms natively, but it can be used transparen
 
 ** 0.18-pre
 
-Nothing new yet.
+*Changes*
+
++ Option ~ement-room-list-auto-update-delay~: automatic updates of the room list buffer are now debounced by this delay, and they are deferred while the buffer is not displayed in a window (it is updated when displayed again).  This avoids rebuilding the room list's taxy grouping of rooms (which is relatively expensive) on every sync and every room switch.
++ Function ~ement-room--add-member-face~ now finds the addressed member by looking in the room's displayname cache instead of searching the whole room buffer, which was very slow in large rooms.
++ Downloaded image data is discarded when a room's buffer is killed (previously it remained in memory for the life of the session; images are downloaded again if a new buffer is made for the room).
 
 ** 0.17
 
